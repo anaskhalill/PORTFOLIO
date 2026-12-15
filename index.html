@@ -1,7 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="dark">
 <head>
+
+    <script>
+        document.documentElement.classList.add('js');
+        window.setTimeout(function () {
+            if (!window.__portfolioBooted) {
+                document.documentElement.classList.remove('js');
+            }
+        }, 2500);
+    </script>
 
     <meta charset="UTF-8">
 
@@ -9,33 +17,36 @@
         content="width=device-width, initial-scale=1.0">
 
     <title>
-        Anas | Computer Science Graduate & Web Developer
+        Anas Khalil — Frontend Developer
     </title>
 
     <meta name="description"
-        content="Portfolio of Anas Khalil - Computer Science graduate from Tunisia passionate about building modern web applications and learning new technologies.">
+        content="Portfolio of Anas Khalil — a junior frontend developer and Information Technology student from Ariana, Tunisia. Building responsive interfaces with HTML5, CSS3 and JavaScript, with knowledge of PHP, MySQL, Python and C.">
 
     <meta name="author"
         content="Anas Khalil">
 
     <meta name="keywords"
-        content="Anas Khalil, web developer, front-end developer, portfolio, Tunisia, JavaScript, HTML, CSS, React">
+        content="Anas Khalil, frontend developer, web developer, portfolio, Tunisia, HTML5, CSS3, JavaScript, UI design, AI-assisted development">
 
     <meta property="og:title"
-        content="Anas Khalil | Computer Science Graduate & Web Developer">
+        content="Anas Khalil — Frontend Developer">
 
     <meta property="og:description"
-        content="Portfolio of Anas Khalil - building modern web applications and learning new technologies.">
+        content="Junior frontend developer and IT student building responsive, user-friendly web experiences.">
 
     <meta property="og:type"
         content="website">
 
+    <meta name="theme-color"
+        content="#08080a">
+
     <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>👨‍💻</text></svg>">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a'/%3E%3Cpath d='M18 44V20h10a8 8 0 0 1 0 16h-6m18 0V20h10a8 8 0 0 1 0 16h-6' stroke='%23ff5a3c' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 
 
     <!-- =====================================================
-         GOOGLE FONTS
+         FONTS
     ====================================================== -->
 
     <link rel="preconnect"
@@ -45,2892 +56,1660 @@
         href="https://fonts.gstatic.com"
         crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap"
         rel="stylesheet">
 
 
     <!-- =====================================================
-         FONT AWESOME
+         STYLES
     ====================================================== -->
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-
-    <!-- =====================================================
-         CSS
-    ====================================================== -->
+    <link rel="preload"
+        as="image"
+        href="assets/portrait.webp"
+        type="image/webp">
 
     <link rel="stylesheet"
-        href="styles.css?v=18">
+        href="styles.css">
+
+    <noscript>
+        <style>
+            .loader { display: none !important; }
+        </style>
+    </noscript>
 
 </head>
 
 
 <body>
 
+<a class="skip-link"
+    href="#work">Skip to content</a>
 
-    <!-- =====================================================
-         LOADING SCREEN (shows on every page load)
-    ====================================================== -->
 
-    <div class="site-loader"
-        id="site-loader">
+<!-- =====================================================
+     LOADING / STANDBY SCREEN
+====================================================== -->
 
-        <div class="clouds">
+<div class="loader"
+    id="loader"
+    aria-hidden="true">
 
-            <div class="cloud cloud1"></div>
+    <div class="loader-frame">
 
-            <div class="cloud cloud2"></div>
+        <span class="loader-corner loader-corner--tl"></span>
+        <span class="loader-corner loader-corner--tr"></span>
+        <span class="loader-corner loader-corner--bl"></span>
+        <span class="loader-corner loader-corner--br"></span>
 
-            <div class="cloud cloud3"></div>
+        <div class="loader-signal">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+        </div>
 
-            <div class="cloud cloud4"></div>
+        <div class="loader-copy">
+            <span class="mono loader-label">SIGNAL ACQUIRED</span>
+            <p class="loader-name">Anas <em>Khalil</em></p>
+            <span class="mono loader-sub">FRONTEND DEVELOPER · TUNISIA</span>
+        </div>
 
-            <div class="cloud cloud5"></div>
+        <div class="loader-bar">
+            <span></span>
+        </div>
+
+        <span class="mono loader-status">LOADING PORTFOLIO</span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GLOBAL LAYERS
+====================================================== -->
+
+<div class="scroll-progress"
+    id="scroll-progress"
+    aria-hidden="true"></div>
+
+<div class="grain"
+    aria-hidden="true"></div>
+
+<div class="spotlight"
+    id="spotlight"
+    aria-hidden="true"></div>
+
+
+<!-- =====================================================
+     TOP BAR
+====================================================== -->
+
+<header class="topbar"
+    id="topbar">
+
+    <div class="topbar-inner">
+
+        <a class="brand"
+            href="#home"
+            aria-label="Anas Khalil — back to top">
+
+            <span class="brand-mark">AK</span>
+
+            <span class="brand-text">
+                <span class="brand-name">Anas Khalil</span>
+                <span class="brand-role">Frontend Developer</span>
+            </span>
+
+        </a>
+
+
+        <nav class="nav"
+            aria-label="Primary">
+
+            <a class="nav-link"
+                href="#work"
+                data-nav="work">Work</a>
+
+            <a class="nav-link"
+                href="#posts"
+                data-nav="posts">Posts</a>
+
+            <a class="nav-link"
+                href="#cv"
+                data-nav="cv">CV</a>
+
+            <a class="nav-link"
+                href="#selected"
+                data-nav="selected">Selected</a>
+
+            <a class="nav-link"
+                href="#outro"
+                data-nav="outro">Contact</a>
+
+        </nav>
+
+
+        <div class="topbar-actions">
+
+            <button class="icon-btn"
+                id="search-btn"
+                type="button"
+                aria-label="Search the portfolio"
+                aria-keyshortcuts="Control+K Meta+K">
+
+                <svg viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+                    <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+                </svg>
+
+            </button>
+
+
+            <button class="icon-btn"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch to light theme">
+
+                <svg class="icon-sun"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+                </svg>
+
+                <svg class="icon-moon"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    aria-hidden="true">
+                    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+                </svg>
+
+            </button>
+
+
+            <a class="btn btn-small btn-primary topbar-cta"
+                href="mailto:anaskhalil187@gmail.com?subject=Project%20inquiry">
+
+                <span>Let's talk</span>
+
+            </a>
+
+
+            <button class="menu-btn"
+                id="menu-btn"
+                type="button"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="mobile-nav">
+
+                <span class="menu-lines">
+                    <span></span><span></span><span></span>
+                </span>
+
+            </button>
 
         </div>
 
-        <div class="loader">
+    </div>
 
-            <span><span></span><span></span><span></span><span></span></span>
+</header>
 
-            <div class="base">
 
-                <span></span>
+<!-- =====================================================
+     MOBILE NAVIGATION
+====================================================== -->
 
-                <div class="face"></div>
+<div class="mobile-nav"
+    id="mobile-nav"
+    aria-hidden="true">
 
+    <div class="mobile-nav-head">
+        <span class="brand-mark">AK</span>
+        <span class="mono">MENU</span>
+    </div>
+
+    <nav class="mobile-links"
+        aria-label="Mobile">
+
+        <a href="#home">Introduction</a>
+        <a href="#card">Designer Card</a>
+        <a href="#work">Work</a>
+        <a href="#posts">Posts &amp; Media</a>
+        <a href="#cv">Curriculum Vitae</a>
+        <a href="#selected">Selected Work</a>
+        <a href="#outro">Contact</a>
+
+    </nav>
+
+    <div class="mobile-nav-foot">
+        <a href="mailto:anaskhalil187@gmail.com">anaskhalil187@gmail.com</a>
+        <a href="https://github.com/anaskhalill">github.com/anaskhalill</a>
+    </div>
+
+</div>
+
+
+<main id="main">
+
+
+<!-- =====================================================
+     CH 00 — HERO
+====================================================== -->
+
+<section class="hero"
+    id="home">
+
+    <div class="hero-bg"
+        aria-hidden="true">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="orb orb-c"></span>
+        <span class="grid-overlay"></span>
+        <span class="hero-scan"></span>
+    </div>
+
+
+    <div class="hero-inner">
+
+        <div class="hero-copy">
+
+            <p class="eyebrow reveal">
+                <span class="pulse-dot"></span>
+                Frontend Developer
+                <span class="sep">/</span>
+                Ariana, Tunisia
+            </p>
+
+            <h1 class="hero-title reveal" style="--d:.08s">
+                <span class="hero-line">Anas</span>
+                <span class="hero-line hero-line--serif">Khalil<span class="hero-dot">.</span></span>
+            </h1>
+
+            <p class="hero-lede reveal" style="--d:.16s">
+                Junior frontend developer and Information Technology student building responsive,
+                user-friendly interfaces with HTML5, CSS3 and JavaScript — with additional knowledge
+                of PHP, MySQL, Python and C.
+            </p>
+
+            <div class="hero-actions reveal" style="--d:.24s">
+
+                <a class="btn btn-primary" href="#work">
+                    Explore the work
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+
+                <a class="btn btn-ghost" href="#cv">
+                    Curriculum vitae
+                </a>
+
+            </div>
+
+
+            <div class="hero-meta reveal" style="--d:.32s">
+                <a href="mailto:anaskhalil187@gmail.com">anaskhalil187@gmail.com</a>
+                <a href="tel:+21642323911">+216 42 323 911</a>
+                <a href="https://github.com/anaskhalill">github.com/anaskhalill</a>
             </div>
 
         </div>
 
-        <div class="longfazers">
 
-            <span></span><span></span><span></span><span></span>
+        <div class="hero-visual reveal" style="--d:.2s">
+
+            <div class="portrait-stage">
+
+                <div class="portrait-frame">
+                    <img src="assets/portrait.webp"
+                        alt="Portrait of Anas Khalil"
+                        width="754"
+                        height="754">
+                    <span class="portrait-tag">2026</span>
+                </div>
+
+                <div class="floating-card">
+                    <div class="fc-top">
+                        <span class="mono">Frontend Dev</span>
+                        <span class="mono">№ 01</span>
+                    </div>
+                    <div class="fc-name">Anas Khalil</div>
+                    <div class="fc-meta">
+                        <span>HTML · CSS · JS</span>
+                        <span>ISET Charguia</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual-note mono">
+                <span>Building thoughtful interfaces</span>
+                <span>2026</span>
+            </div>
 
         </div>
 
     </div>
 
 
-    <noscript>
-
-        <style>
-            .site-loader {
-                display: none;
-            }
-        </style>
-
-    </noscript>
-
-
-    <!-- Scroll progress bar -->
-
-    <div class="scroll-progress"
-        id="scroll-progress"></div>
-
-
-    <!-- =====================================================
-         NAVBAR
-    ====================================================== -->
-
-    <header class="navbar"
-        id="navbar">
-
-        <div class="nav-container">
-
-
-            <div class="nav-left-group">
-
-                <a href="#hero"
-                    class="logo">
-
-                    <span class="logo-text">
-                        Anas's Portfolio
-                    </span>
-
-                </a>
-
-            </div>
-
-
-            <nav class="nav-links"
-                id="nav-links">
-
-                <a href="#about"
-                    class="nav-link">
-                    About
-                </a>
-
-                <a href="#projects"
-                    class="nav-link">
-                    Projects
-                </a>
-
-                <a href="#services"
-                    class="nav-link">
-                    Skills
-                </a>
-
-                <a href="#certificates"
-                    class="nav-link">
-                    Certificates
-                </a>
-
-                <a href="#reviews"
-                    class="nav-link">
-                    Approach
-                </a>
-
-                <a href="#contact"
-                    class="nav-link">
-                    Contact
-                </a>
-
-            </nav>
-
-
-            <div class="nav-right-group">
-
-
-                <!-- Light / Dark Mode Toggle (Minecraft torch) -->
-
-                <label class="theme-toggle"
-                    id="theme-toggle"
-                    title="Toggle light / dark mode">
-
-                    <input type="checkbox"
-                        id="theme-checkbox" />
-
-                    <div class="checkmark"></div>
-
-                    <div class="torch">
-
-                        <div class="head">
-
-                            <div class="face top">
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                            </div>
-
-                            <div class="face left">
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                            </div>
-
-                            <div class="face right">
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="stick">
-
-                            <div class="side side-left">
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                            </div>
-
-                            <div class="side side-right">
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                                <div></div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </label>
-
-
-                <button class="like-button" id="likeButton" aria-pressed="false">
-        <span class="heart-container">
-            <span class="burst" id="burst"></span>
-
-            <svg
-                id="heart"
-                class="heart"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-                <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"
-                />
-            </svg>
+    <div class="hero-bottom">
+        <span class="mono">CH 00 — INTRODUCTION</span>
+
+        <span class="scroll-cue">
+            <span class="mouse"><span></span></span>
+            <span class="mono">Scroll</span>
         </span>
 
-        <span class="count" id="count">0</span>
-    </button>
+        <span class="mono">SHORTURL.AT/GWNFA</span>
+    </div>
+
+</section>
 
 
-                <!-- Mobile Menu Toggle -->
+<!-- =====================================================
+     CH 01 — DESIGNER CARD
+====================================================== -->
 
-                <div id="menuToggle">
+<section class="chapter card-section"
+    id="card">
 
-                    <input id="checkbox" type="checkbox">
+    <div class="wrap">
 
-                    <label class="toggle" for="checkbox">
-
-                        <div class="bar bar--top"></div>
-
-                        <div class="bar bar--middle"></div>
-
-                        <div class="bar bar--bottom"></div>
-
-                    </label>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </header>
-
-
-    <!-- =====================================================
-         HERO
-    ====================================================== -->
-
-    <section class="hero-section"
-        id="hero">
-
-
-        <div class="hero-bg-container">
-
-
-            <img src="./assets/anas-landing-page.jpeg"
-                alt="Anas Khalil - Computer Science Graduate"
-                class="hero-bg-image">
-
-
-            <!-- Overlays -->
-
-            <div class="hero-overlay-left"></div>
-
-            <div class="hero-overlay-bottom"></div>
-
-            <div class="hero-ambient-red"></div>
-
-            <div class="hero-ambient-crimson"></div>
-
-
-        </div>
-      <!-- Hero Content -->
-
-        <div class="hero-content container">
-
-
-            <div class="hero-badge">
-
-                Available for New Opportunities
-
-            </div>
-
-
-            <div class="hero-headline-row">
-
-
-                <h1 class="hero-headline-big">
-
-
-                    <span class="text-sand">
-                        I DON'T JUST
-                    </span>
-
-                    <br>
-
-
-                    <span class="text-sand">
-                        WRITE
-                    </span>
-                    <span style="color: #188855;">C</span><span class="text-black">ODE,</span>
-                    <br>
-                    <span class="text-sand">
-                        I BUILD
-                    </span>
-                    <br>
-                    <span style="color: #188855;">E</span><span class="text-black">XPERIENCES.</span>
-                </h1>
-
-
-            </div>
-
-
-            <p class="hero-description-cinematic">
-
-                I'm a Computer Science graduate from Tunisia passionate
-                about building modern web applications and learning new
-                technologies.
-
+        <div class="section-head reveal">
+            <span class="chapter mono">CH 01 — DESIGNER CARD</span>
+            <h2 class="section-title">The <em>spec sheet.</em></h2>
+            <p class="section-lede">
+                A single page of identifiers — the raw material behind every interface:
+                semantic structure, visual hierarchy and a working knowledge of the tools.
             </p>
+        </div>
 
+        <div class="card-stage">
 
-            <div class="hero-actions">
+            <div class="card-3d"
+                id="designer-card">
 
+                <div class="designer-card">
 
-                <a href="#projects"
-                    class="btn btn-primary">
+                    <div class="dc-top">
+                        <span class="mono">Designer Card</span>
+                        <span class="mono">№ 01 / 2026</span>
+                    </div>
 
-                    <span>
-                        View Projects
-                    </span>
+                    <div class="dc-year">
+                        <span class="dc-year-num">2026</span>
+                        <span class="dc-year-label mono">Current Cycle</span>
+                    </div>
 
-                    <i class="fa-solid fa-arrow-right"></i>
+                    <div class="dc-identity">
+                        <h3 class="dc-name">Anas Khalil</h3>
+                        <p class="dc-role">Frontend Developer</p>
+                        <p class="dc-focus">HTML · CSS · JAVASCRIPT</p>
+                    </div>
 
-                </a>
+                    <div class="dc-rows">
+                        <div class="dc-row">
+                            <span class="mono">LinkedIn</span>
+                            <a href="https://www.linkedin.com/in/anaskhalil07/">@anaskhalil07</a>
+                        </div>
+                        <div class="dc-row">
+                            <span class="mono">GitHub</span>
+                            <a href="https://github.com/anaskhalill">@anaskhalill</a>
+                        </div>
+                        <div class="dc-row">
+                            <span class="mono">Email</span>
+                            <a href="mailto:anaskhalil187@gmail.com">anaskhalil187@gmail.com</a>
+                        </div>
+                        <div class="dc-row">
+                            <span class="mono">Phone</span>
+                            <a href="tel:+21642323911">+216 42 323 911</a>
+                        </div>
+                    </div>
 
+                    <div class="dc-foot">
+                        <span class="mono">Frontend Dev // Developer</span>
+                        <span class="mono">Ariana, Tunisia</span>
+                    </div>
 
-                <!-- Opens the printable résumé page (Print / Save as PDF).
-                     Replace href with ./assets/anas-resume.pdf once you add the PDF. -->
-
-                <a href="./resume.pdf"
-                    target="_blank"
-                    rel="noopener"
-                    class="btn btn-outline resume-btn">
-
-                    <span>
-                        Download CV
-                    </span>
-
-                    <i class="fa-solid fa-file-arrow-down"></i>
-
-                </a>
-
+                </div>
 
             </div>
 
 
-            <!-- Stats -->
+            <div class="card-side reveal" style="--d:.12s">
+                <p class="card-side-lede">
+                    I work at the seam between design and code — turning ideas into
+                    structured, accessible interfaces that hold up on every screen.
+                </p>
 
-            <div class="hero-stats">
+                <div class="card-side-rule"></div>
 
-
-                <div class="stat-item">
-
-                    <span class="stat-number"
-                        data-target="3">
-
-                        3+
-
-                    </span>
-
-                    <span class="stat-label">
-                        Years Experience
-                    </span>
-
+                <div class="card-side-block">
+                    <span class="mono">Core Stack</span>
+                    <div class="stack-chips">
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                        <span>Responsive</span><span>DOM</span><span>UI</span>
+                    </div>
                 </div>
 
-
-                <div class="stat-divider"></div>
-
-
-                <div class="stat-item">
-
-                    <span class="stat-number"
-                        data-target="10">
-
-                        10+
-
-                    </span>
-
-                    <span class="stat-label">
-                        Projects Completed
-                    </span>
-
+                <div class="card-side-block">
+                    <span class="mono">Toolkit</span>
+                    <div class="stack-chips">
+                        <span>VS Code</span><span>Git</span><span>GitHub</span>
+                        <span>Figma</span><span>Claude</span><span>OpenCode</span>
+                    </div>
                 </div>
 
-
-                <div class="stat-divider"></div>
-
-
-                <div class="stat-item">
-
-                    <span class="stat-number"
-                        data-target="100">
-
-                        100%
-
-                    </span>
-
-                    <span class="stat-label">
-                        Client Satisfaction
-                    </span>
-
-                </div>
-
+                <blockquote class="card-quote">
+                    “Motivated junior frontend developer and Information Technology student
+                    with a foundation in web development, programming, and digital design.”
+                </blockquote>
 
             </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CH 02 — 3D WALK-THROUGH
+====================================================== -->
+
+<section class="corridor-section"
+    id="work">
+
+    <div class="corridor-sticky">
+
+        <div class="corridor-stage"
+            id="corridor-stage">
+
+            <div class="corridor-floor" aria-hidden="true"></div>
+            <div class="corridor-haze" aria-hidden="true"></div>
+
+            <div class="corridor-world"
+                id="corridor-world"
+                aria-hidden="true"></div>
+
+            <div class="corridor-vignette" aria-hidden="true"></div>
+            <div class="corridor-particles" id="corridor-particles" aria-hidden="true"></div>
+
+            <div class="corridor-top">
+                <span class="chapter mono">CH 02 — WORK / WALK-THROUGH</span>
+                <div class="corridor-counter">
+                    <span id="corridor-index">01</span>
+                    <span class="mono">/ 08</span>
+                </div>
+            </div>
+
+            <div class="corridor-hint"
+                id="corridor-hint">
+                <span class="mono">Scroll to walk</span>
+                <span class="hint-sep"></span>
+                <span class="mono">Drag to orbit</span>
+            </div>
+
+            <div class="corridor-dots"
+                id="corridor-dots"
+                aria-label="Choose a project"></div>
+
+        </div>
+
+        <div class="corridor-caption"
+            id="corridor-caption">
+            <span class="mono" id="caption-index">POST 01</span>
+            <h3 id="caption-title">Personal Web Projects</h3>
+            <p id="caption-desc">Responsive pages, interactive interfaces and a year of hands-on practice.</p>
+        </div>
+
+    </div>
+
+    <noscript>
+        <style>
+            .corridor-section { height: auto; }
+            .corridor-sticky { display: none; }
+        </style>
+        <div class="wrap corridor-noscript">
+            <p>The walk-through needs JavaScript. All eight projects are listed in the next section.</p>
+        </div>
+    </noscript>
+
+</section>
+
+
+<!-- =====================================================
+     CH 03 — POSTS &amp; MEDIA
+====================================================== -->
+
+<section class="chapter posts-section"
+    id="posts">
+
+    <div class="wrap">
+
+        <div class="section-head reveal">
+            <span class="chapter mono">CH 03 — POSTS &amp; MEDIA</span>
+            <h2 class="section-title">You are <em>walking past.</em></h2>
+            <p class="section-lede">
+                Eight projects, one direction: build the thing, learn the fundamentals,
+                then refine the details. Click any post to look closer.
+            </p>
+        </div>
+
+        <div class="posts-toolbar reveal">
+            <div class="posts-count">
+                <span class="mono">Posts</span>
+                <span class="posts-count-num">08</span>
+            </div>
+            <div class="posts-actions">
+                <button class="round-btn"
+                    id="posts-prev"
+                    type="button"
+                    aria-label="Previous posts">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+                <button class="round-btn"
+                    id="posts-next"
+                    type="button"
+                    aria-label="Next posts">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="posts-progress" aria-hidden="true"><span id="posts-progress-bar"></span></div>
+
+        <noscript>
+            <p class="noscript-note">Enable JavaScript to open posts in the viewer.</p>
+        </noscript>
+
+        <div class="posts-scroller"
+            id="posts-scroller"
+            tabindex="0"
+            aria-label="Project posts — scroll horizontally or use arrow buttons">
+
+
+            <!-- POST 01 -->
+
+            <article class="post"
+                data-title="Personal Web Projects"
+                data-summary="A collection of personal sites built to practice structure, responsiveness and interactivity."
+                data-details="Developed personal websites using HTML, CSS and JavaScript.|Created responsive web pages and interactive user interfaces.|Practiced DOM manipulation, JavaScript events and form handling.|Explored different website structures and UI/UX concepts, using AI-assisted tools to support development and debugging."
+                data-tags="HTML5, CSS3, JavaScript, Responsive"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Personal Web Projects">
+
+                <div class="poster poster--01">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--grid"></span>
+                        <span class="art art--blob"></span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">01</span>
+                        <span class="poster-cat">Web / Practice</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Personal<br>Web Projects</h3>
+                        <p class="poster-desc">Responsive pages, interactive interfaces and a year of hands-on practice.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">HTML5</span>
+                        <span class="chip">CSS3</span>
+                        <span class="chip">JavaScript</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 02 -->
+
+            <article class="post"
+                data-title="Club Africain Fan Platform"
+                data-summary="A football fan platform concept with modern layouts, interactive features and multilingual content."
+                data-details="Developed a football fan platform concept dedicated to Club Africain.|Explored modern website layouts, interactive features and sports-related content.|Experimented with AI-assisted development and external APIs.|Focused on user experience, visual design and multilingual interfaces."
+                data-tags="Concept, AI-assisted, APIs, UX"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Club Africain Fan Platform">
+
+                <div class="poster poster--02">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--rings"></span>
+                        <span class="art art--dot"></span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">02</span>
+                        <span class="poster-cat">Concept / Sport</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Club Africain<br>Fan Platform</h3>
+                        <p class="poster-desc">A modern, multilingual concept for following the club.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">Concept</span>
+                        <span class="chip">AI-assisted</span>
+                        <span class="chip">APIs</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 03 -->
+
+            <article class="post"
+                data-title="Olympique Béja Fan Platform"
+                data-summary="A sports platform concept covering news, match information, statistics and authentication."
+                data-details="Created a football platform concept dedicated to Olympique Béja.|Explored sports news, match information, statistics and interactive features.|Experimented with AI integration, authentication and external data sources.|Used AI tools to assist with code generation and project development."
+                data-tags="Concept, AI integration, Auth, Data"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Olympique Béja Fan Platform">
+
+                <div class="poster poster--03">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--bars">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">03</span>
+                        <span class="poster-cat">Concept / Sport</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Olympique<br>Béja Platform</h3>
+                        <p class="poster-desc">News, match information, statistics and interactive features.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">Concept</span>
+                        <span class="chip">AI integration</span>
+                        <span class="chip">Auth</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 04 -->
+
+            <article class="post"
+                data-title="Anas TV Website"
+                data-summary="A personal digital-media site focused on layout, content presentation and interface design."
+                data-details="Worked on a personal website project focused on digital media.|Explored website layout, content presentation and user interface design."
+                data-tags="Digital media, Layout, UI"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Anas TV Website">
+
+                <div class="poster poster--04">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--wave"></span>
+                        <span class="art art--circle"></span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">04</span>
+                        <span class="poster-cat">Media / Web</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Anas TV<br>Website</h3>
+                        <p class="poster-desc">A personal digital-media project with a focus on presentation.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">Digital media</span>
+                        <span class="chip">Layout</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 05 -->
+
+            <article class="post"
+                data-title="Personal Portfolio Website"
+                data-summary="A portfolio built to present projects, skills and development experience in a modern, responsive layout."
+                data-details="Created a personal portfolio to present projects, skills and development experience.|Focused on modern visual design and responsive layouts.|Organized projects and professional information into a personal online presence."
+                data-tags="Portfolio, Design, Responsive"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Personal Portfolio Website">
+
+                <div class="poster poster--05">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--cards">
+                            <b></b><b></b><b></b>
+                        </span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">05</span>
+                        <span class="poster-cat">Portfolio / Design</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Personal<br>Portfolio</h3>
+                        <p class="poster-desc">Projects, skills and a responsive layout designed to do the work.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">Portfolio</span>
+                        <span class="chip">Design</span>
+                        <span class="chip">Responsive</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 06 -->
+
+            <article class="post"
+                data-title="Restaurant Website"
+                data-summary="Website components with interactive menus and clear navigation."
+                data-details="Developed website components using HTML, CSS and JavaScript.|Explored interactive menus and website navigation."
+                data-tags="HTML, CSS, JavaScript, Navigation"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Restaurant Website">
+
+                <div class="poster poster--06">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--menu">
+                            <i></i><i></i><i></i>
+                        </span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">06</span>
+                        <span class="poster-cat">Web / Interface</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Restaurant<br>Website</h3>
+                        <p class="poster-desc">Interactive menus and navigation built component by component.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">Navigation</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 07 -->
+
+            <article class="post"
+                data-title="Hand Drawing Studio"
+                data-summary="An interactive web application exploring browser-based drawing interfaces."
+                data-details="Worked on an interactive web application using HTML, CSS and JavaScript.|Explored browser-based drawing interface concepts."
+                data-tags="Canvas, Interaction, JavaScript"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: Hand Drawing Studio">
+
+                <div class="poster poster--07">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--brush">
+                            <i></i><i></i><i></i>
+                        </span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">07</span>
+                        <span class="poster-cat">Interactive App</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">Hand Drawing<br>Studio</h3>
+                        <p class="poster-desc">A browser-based canvas experiment in gesture and feedback.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">Drawing</span>
+                        <span class="chip">Interaction</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
+
+
+            <!-- POST 08 -->
+
+            <article class="post"
+                data-title="First School Website Project"
+                data-summary="A first website built in high school — the starting point for hands-on frontend practice."
+                data-details="Created a first website during high school using HTML, CSS and JavaScript.|Practiced basic frontend development and website structure."
+                data-tags="HTML, CSS, JavaScript, Foundations"
+                tabindex="0"
+                role="button"
+                aria-label="Open post: First School Website Project">
+
+                <div class="poster poster--08">
+                    <div class="poster-art" aria-hidden="true">
+                        <span class="art art--blocks">
+                            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        </span>
+                    </div>
+                    <div class="poster-top">
+                        <span class="poster-no">08</span>
+                        <span class="poster-cat">Foundation</span>
+                    </div>
+                    <div class="poster-body">
+                        <h3 class="poster-title">First School<br>Website</h3>
+                        <p class="poster-desc">Where the hands-on practice started — structure first, then style.</p>
+                    </div>
+                    <div class="poster-foot">
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">Structure</span>
+                    </div>
+                </div>
+
+                <span class="post-hover">
+                    <span class="mono">Open post</span>
+                    <span class="post-arrow">↗</span>
+                </span>
+            </article>
 
 
         </div>
 
+    </div>
 
-    </section>
-
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-
-    <main class="main-content">
+</section>
 
 
-        <!-- Background Glow Orbs -->
+<!-- =====================================================
+     CH 04 — CURRICULUM VITAE
+====================================================== -->
 
-        <div class="glow-orb orange-glow orb-1"></div>
+<section class="chapter cv-section"
+    id="cv">
 
-        <div class="glow-orb cyan-glow orb-2"></div>
+    <div class="wrap">
 
-        <div class="glow-orb orange-glow orb-3"></div>
+        <div class="section-head cv-head reveal">
+            <div class="cv-head-copy">
+                <span class="chapter mono">CH 04 — CURRICULUM VITAE</span>
+                <h2 class="section-title">Everything <em>on the record.</em></h2>
+            </div>
 
+            <a class="btn btn-primary download-btn"
+                href="assets/cv/anas-khalil-cv.pdf"
+                download>
 
-        <!-- =================================================
-             ABOUT
-        ================================================== -->
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <path d="M12 4v10M8 10l4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
 
-        <section class="section about-section"
-            id="about">
+                Download CV
 
+            </a>
+        </div>
 
-            <div class="container about-container-new">
+        <div class="cv-layout reveal">
 
+            <div class="cv-tabs"
+                role="tablist"
+                aria-label="Curriculum vitae sections">
 
-                <!-- Image -->
+                <button class="cv-tab"
+                    id="tab-overview"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel-overview"
+                    tabindex="0">
 
-                <figure class="tilted-card-figure" id="tiltedCard">
+                    <span class="tab-num">01</span>
+                    <span>Overview</span>
+                </button>
 
-                    <div class="tilted-card-inner" id="tiltedInner">
-                        <img
-                        class="tilted-card-img"
-                        id="tiltedImg"
-                        src="assets/anas-front.jpeg"
-                        alt="Anas"
-                        />
-                        <div class="tilted-card-overlay" id="tiltedOverlay">
-                        <p class="tilted-card-demo-text">Anas Khalil</p>
-                        </div>
-                    </div>
+                <button class="cv-tab"
+                    id="tab-projects"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-projects"
+                    tabindex="-1">
 
-                    <figcaption class="tilted-card-caption" id="tiltedCaption">Front-End Developer</figcaption>
-                </figure>
+                    <span class="tab-num">02</span>
+                    <span>Projects</span>
+                </button>
 
+                <button class="cv-tab"
+                    id="tab-education"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-education"
+                    tabindex="-1">
 
+                    <span class="tab-num">03</span>
+                    <span>Education</span>
+                </button>
 
-                <!-- Text -->
+                <button class="cv-tab"
+                    id="tab-languages"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-languages"
+                    tabindex="-1">
 
-                <div class="about-text-col">
+                    <span class="tab-num">04</span>
+                    <span>Languages</span>
+                </button>
 
+                <button class="cv-tab"
+                    id="tab-certificates"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel-certificates"
+                    tabindex="-1">
 
-                    <h2 class="about-headline">
-
-
-                        <span class="text-sand">
-                            Building Ideas
-                        </span>
-
-                        <br>
-
-
-                        <span class="text-black">
-                            Into Digital Solutions
-                        </span>
-
-
-                    </h2>
-
-
-                    <p class="about-text-p">
-
-                        I'm Anas Khalil, a Computer Science graduate
-                        from Tunisia passionate about building modern
-                        web applications and learning new technologies.
-
-                    </p>
-
-
-                    <p class="about-text-p">
-
-                        I work with HTML, CSS, JavaScript, PHP, SQL,
-                        and Python to create responsive and user-friendly
-                        websites. I'm always looking to improve my skills,
-                        explore new technologies, and turn ideas into
-                        functional digital experiences.
-
-                    </p>
-
-
-                </div>
-
+                    <span class="tab-num">05</span>
+                    <span>Certificates</span>
+                </button>
 
             </div>
 
 
-        </section>
-
-
-        <!-- =================================================
-             FEATURED WORK
-             ⭐ TRANSPARENT TEXT BEHIND TITLE
-        ================================================== -->
-<br><br><br>
-        <section class="section showreel-section overlap-section"
-            id="showreel">
-
-
-            <!-- Giant Transparent Background -->
-
-            <div class="overlap-title-wrapper">
-
-                <span class="overlap-title">
-
-                    FEATURED WORK
-
-                </span>
-
-            </div>
-
-
-            <div class="container">
-
-
-                <!-- Real Title -->
-
-                <div class="section-header text-center">
-
-
-                    <h2 class="section-title">
-
-
-                        <span class="text-sand">
-                            Featured
-                        </span>
-
-
-                        <span class="text-black">
-                            Work
-                        </span>
-
-
-                    </h2>
-
-
-                </div>
-<br>
-
-
-                <!-- Video -->
-
-                <div class="showreel-wrapper glass-card">
-
-
-                    <div class="showreel-video-container">
-
-
-                        <video class="showreel-video-player"
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                            controls
-                            preload="auto">
-
-
-                            <source src="./assets/42890-432450896-medium.mp4"
-                                type="video/mp4">
-
-
-                            Your browser does not support the video tag.
-
-
-                        </video>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =================================================
-             PROJECTS
-        ================================================== -->
-
-<br><br><br><br>
-        <section class="section showreel-section overlap-section"
-            id="projects">
-
-
-            <!-- Giant Transparent Background -->
-
-            <div class="overlap-title-wrapper">
-
-                <span class="overlap-title">
-
-                    FEATURED PROJECTS
-
-                </span>
-
-            </div>
-
-
-            <div class="container">
-
-
-                <!-- Real Title -->
-
-                <div class="section-header text-center">
-
-
-                    <h2 class="section-title">
-
-
-                        <span class="text-sand">
-                            Featured
-                        </span>
-
-
-                        <span class="text-black">
-                            Projects
-                        </span>
-
-
-                    </h2>
-
-
-                </div>
-<br>
-
-
-            <!-- Projects Grid -->
-
-            <div class="container long-videos-container">
-
-
-                <div class="long-videos-grid">
-
-
-                    <!-- Project 1: TaskFlow -->
-
-                    <div class="long-video-card glass-card">
-
-
-                        <div class="project-icon">
-                            <i class="fa-solid fa-tasks"></i>
-                        </div>
-
-
-                        <div class="long-video-content">
-
-
-                            <h3 class="long-video-title">TaskFlow</h3>
-
-                            <p class="long-video-desc">My first school project — a simple task manager with task lists, due dates, and local storage. Built while learning vanilla JavaScript fundamentals.</p>
-
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                            </div>
-
-                            <a href="https://drive.google.com/drive/folders/1EYbfr2jp3gbeRzTWXcq7uzDwGt-cQOYL?usp=drive_link" target="_blank" rel="noopener" class="cs-btn">
-                                <i class="fa-solid fa-folder-open"></i>
-                                View Project
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Project 2: Béja Explorer -->
-
-                    <div class="long-video-card glass-card">
-
-
-                        <div class="project-icon">
-                            <i class="fa-solid fa-city"></i>
-                        </div>
-
-
-                        <div class="long-video-content">
-
-
-                            <h3 class="long-video-title">Béja Explorer</h3>
-
-                            <p class="long-video-desc">Interactive city guide for Béja, Tunisia featuring landmarks, restaurants, hotels, and cultural sites. Built with Leaflet.js for smooth maps, multilingual support (Arabic/French/English), and mobile-first responsive design.</p>
-
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">Leaflet.js</span>
-                            </div>
-
-                            <a href="https://drive.google.com/drive/folders/1kM89n4VGqPCL6bwi0wAjAkbWipzgIxvw?usp=drive_link" target="_blank" rel="noopener" class="cs-btn">
-                                <i class="fa-solid fa-folder-open"></i>
-                                View Project
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Project 3: Club Africain Hub -->
-
-                    <div class="long-video-card glass-card">
-
-
-                        <div class="project-icon">
-                            <i class="fa-solid fa-futbol"></i>
-                        </div>
-
-
-                        <div class="long-video-content">
-
-
-                            <h3 class="long-video-title">Club Africain Hub</h3>
-
-                            <p class="long-video-desc">Official fan platform for Club Africain (Tunisia's most decorated club) with live match updates, player profiles, historical archives, trophy cabinet, news, and community features. Works offline with Service Workers — optimized for stadium WiFi.</p>
-
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">PWA</span>
-                            </div>
-
-                            <a href="https://drive.google.com/drive/folders/1hNVUlAB0LFZAyBQWiLyveKMOmc-dqwrp?usp=drive_link" target="_blank" rel="noopener" class="cs-btn">
-                                <i class="fa-solid fa-folder-open"></i>
-                                View Project
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Project 4: FootStats -->
-
-                    <div class="long-video-card glass-card">
-
-
-                        <div class="project-icon">
-                            <i class="fa-solid fa-futbol"></i>
-                        </div>
-
-
-                        <div class="long-video-content">
-
-
-                            <h3 class="long-video-title">FootStats</h3>
-
-                            <p class="long-video-desc">Football statistics website showing live match results, fixtures, league standings, and team stats across major leagues. Real-time data with clean, fast interface inspired by Flashscore.</p>
-
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">API</span>
-                            </div>
-
-                            <a href="https://drive.google.com/drive/folders/1eiNHfGMplh4RlbLIFB_DfnSz2NdsFLwg?usp=drive_link" target="_blank" rel="noopener" class="cs-btn">
-                                <i class="fa-solid fa-folder-open"></i>
-                                View Project
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Project 5: LinkSphere -->
-
-                    <div class="long-video-card glass-card">
-
-
-                        <div class="project-icon">
-                            <i class="fa-solid fa-link"></i>
-                        </div>
-
-
-                        <div class="long-video-content">
-
-
-                            <h3 class="long-video-title">LinkSphere</h3>
-
-                            <p class="long-video-desc">Link-in-bio platform for creators with block editor, customizable themes, analytics dashboard, QR code generation, and SEO-optimized profiles. Built as a PWA with offline editing capability.</p>
-
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">PWA</span>
-                            </div>
-
-                            <a href="https://drive.google.com/drive/folders/1J3YFANAs_JYfovsSkepZEpgsSYjiOudB?usp=drive_link" target="_blank" rel="noopener" class="cs-btn">
-                                <i class="fa-solid fa-folder-open"></i>
-                                View Project
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Project 6: TradeSignal -->
-
-                    <div class="long-video-card glass-card">
-
-
-                        <div class="project-icon">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </div>
-
-
-                        <div class="long-video-content">
-
-
-                            <h3 class="long-video-title">TradeSignal</h3>
-
-                            <p class="long-video-desc">Trading dashboard showing live market data, technical indicators, and buy/sell signals for forex and crypto. Clean charts with real-time updates and alert system.</p>
-
-                            <div class="project-tech">
-                                <span class="tech-pill">HTML</span>
-                                <span class="tech-pill">CSS</span>
-                                <span class="tech-pill">JavaScript</span>
-                                <span class="tech-pill">Chart.js</span>
-                            </div>
-
-                            <a href="https://drive.google.com/drive/folders/13N7WnV0EB9SMgttQ1Hbppo6R-v8mSDWj?usp=drive_link" target="_blank" rel="noopener" class="cs-btn">
-                                <i class="fa-solid fa-folder-open"></i>
-                                View Project
-                            </a>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =================================================
-             SERVICES / SKILLS
-        ================================================== -->
-
-        <section class="section services-section"
-            id="services">
-
-
-            <div class="container services-container-new">
-
-
-                <!-- Left -->
-
-                <div class="services-left-col">
-
-
-                    <div class="services-header-left">
-
-
-                        <span class="services-tag-sm">
-
-                            WHAT I DO
-
-                        </span>
-<br><br>
-
-
-                    </div>
-
-
-                    <p class="services-hero-text">
-
-
-I build modern web experiences and also have skills in trading, content creation, video editing, and more.
-
-
-                    </p>
-
-
-                </div>
-
-
-                <!-- Right -->
-
-                <div class="services-right-col">
-
-
-                    <div class="services-card-stack"
-                        id="services-track">
-
-
-                        <!-- Card 1 -->
-
-                        <div class="stack-card card-1 glass-card">
-
-
-                            <div class="stack-card-inner">
-
-
-                                <div class="stack-icon-box">
-
-                                    <i class="fa-solid fa-code"></i>
-
-                                </div>
-
-
-                                <h4 class="stack-card-title">
-
-                                    Programming
-
-                                </h4>
-
-
-                                <p class="stack-card-sub">
-
-                                    Python, JavaScript, PHP &amp;
-                                    Problem Solving
-
-                                </p>
-
-
-                                <div class="stack-card-img-wrapper">
-
-
-                                    <img src="./assets/youtube.jpeg"
-                                        alt="Programming"
-                                        class="stack-preview-img">
-
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Card 2 -->
-
-                        <div class="stack-card card-2 glass-card">
-
-
-                            <div class="stack-card-inner">
-
-
-                                <div class="stack-icon-box">
-
-                                    <i class="fa-solid fa-chart-line"></i>
-
-                                </div>
-
-
-                                <h4 class="stack-card-title">
-
-                                    Trading
-
-                                </h4>
-
-
-                                <p class="stack-card-sub">
-
-                                    Market Analysis, Technical Analysis
-                                    &amp; Strategy
-
-                                </p>
-
-
-                                <div class="stack-card-img-wrapper">
-
-
-                                    <img src="./assets/short-form-video-trends.jpeg"
-                                        alt="Trading"
-                                        class="stack-preview-img">
-
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Card 3 -->
-
-                        <div class="stack-card card-3 glass-card">
-
-
-                            <div class="stack-card-inner">
-
-
-                                <div class="stack-icon-box">
-
-                                    <i class="fa-solid fa-camera"></i>
-
-                                </div>
-
-
-                                <h4 class="stack-card-title">
-
-                                    Content Creation
-
-                                </h4>
-
-
-                                <p class="stack-card-sub">
-
-                                    Social Media Content, Ideas
-                                    &amp; Visuals
-
-                                </p>
-
-
-                                <div class="stack-card-img-wrapper">
-
-
-                                    <img src="./assets/podcast.jpeg"
-                                        alt="Content Creation"
-                                        class="stack-preview-img">
-
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Card 4 -->
-
-                        <div class="stack-card card-4 glass-card">
-
-
-                            <div class="stack-card-inner">
-
-
-                                <div class="stack-icon-box">
-
-                                    <i class="fa-solid fa-film"></i>
-
-                                </div>
-
-
-                                <h4 class="stack-card-title">
-
-                                    Video Editing
-
-                                </h4>
-
-
-                                <p class="stack-card-sub">
-
-                                    CapCut, Motion, Transitions
-                                    &amp; Visual Effects
-
-                                </p>
-
-
-                                <div class="stack-card-img-wrapper">
-
-
-                                    <img src="./assets/commercial-ads-preview.jpeg"
-                                        alt="Video Editing"
-                                        class="stack-preview-img">
-
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Card 5 -->
-
-                        <div class="stack-card card-5 glass-card">
-
-
-                            <div class="stack-card-inner">
-
-
-                                <div class="stack-icon-box">
-
-                                    <i class="fa-solid fa-laptop-code"></i>
-
-                                </div>
-
-
-                                <h4 class="stack-card-title">
-
-                                    Web Development
-
-                                </h4>
-
-
-                                <p class="stack-card-sub">
-
-                                    HTML, CSS, JavaScript, React
-                                    &amp; Next.js
-
-                                </p>
-
-
-                                <div class="stack-card-img-wrapper">
-
-
-                                    <img src="./assets/motion-designer-software-vector.jpeg"
-                                        alt="Web Development"
-                                        class="stack-preview-img">
-
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Navigation -->
-
-                    <div class="reviews-nav-controls services-nav-controls">
-
-
-                        <button class="review-nav-btn prev-btn"
-                            id="services-prev"
-                            aria-label="Previous skills">
-
-                            <i class="fa-solid fa-chevron-left"></i>
-
-                        </button>
-
-
-                        <button class="review-nav-btn next-btn"
-                            id="services-next"
-                            aria-label="Next skills">
-
-                            <i class="fa-solid fa-chevron-right"></i>
-
-                        </button>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =================================================
-             EXPERIENCE
-             ⭐ TRANSPARENT TEXT BEHIND TITLE
-        ================================================== -->
-<br><br><br>
-        <section class="section experience-section overlap-section"
-            id="experience">
-
-
-            <!-- Giant Transparent Text -->
-
-            <div class="overlap-title-wrapper">
-
-                <span class="overlap-title">
-
-                    MY EXPERIENCE
-
-                </span>
-
-            </div>
-
-
-            <div class="container">
-
-
-                <!-- Real Title -->
-
-                <div class="section-header text-center">
-
-
-                    <h2 class="section-title">
-
-
-                        <span class="text-sand">
-                            My
-                        </span>
-
-
-                        <span class="text-black">
-                            Experience
-                        </span>
-
-
-                    </h2>
-
-
-                </div>
-
-
-                <!-- Timeline -->
-
-                <div class="experience-list">
-
-
-                    <div class="experience-item glass-card">
-
-
-                        <div class="experience-icon">
-
-                            <i class="fa-solid fa-laptop-code"></i>
-
-                        </div>
-
-
-                        <div class="experience-content">
-
-
-                            <h3 class="experience-role">
-
-                                Freelance Web Developer
-
-                            </h3>
-
-
-                            <span class="experience-period">
-
-                                3+ Years · Self-directed &amp; Freelance
-
-                            </span>
-
-
-                            <p class="experience-desc">
-
-                                Building responsive, user-friendly
-                                websites with HTML, CSS, JavaScript,
-                                PHP and Python — from personal projects
-                                to client work.
-
-                            </p>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <div class="experience-item glass-card">
-
-
-                        <div class="experience-icon">
-
-                            <i class="fa-solid fa-graduation-cap"></i>
-
-                        </div>
-
-
-                        <div class="experience-content">
-
-
-                            <h3 class="experience-role">
-
-                                Computer Science Graduate
-
-                            </h3>
-
-
-                            <span class="experience-period">
-
-                                Tunisia
-
-                            </span>
-
-
-                            <p class="experience-desc">
-
-                                Studied programming fundamentals, data
-                                structures, databases and web development
-                                — turning theory into real projects.
-
-                            </p>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <div class="experience-item glass-card">
-
-
-                        <div class="experience-icon">
-
-                            <i class="fa-solid fa-rocket"></i>
-
-                        </div>
-
-
-                        <div class="experience-content">
-
-
-                            <h3 class="experience-role">
-
-                                Self-driven Projects &amp; Learning
-
-                            </h3>
-
-
-                            <span class="experience-period">
-
-                                Ongoing
-
-                            </span>
-
-
-                            <p class="experience-desc">
-
-                                Constantly exploring new technologies —
-                                React, Next.js, video editing and content
-                                creation — to keep growing as a developer.
-
-                            </p>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =================================================
-             CERTIFICATES
-             ⭐ TRANSPARENT TEXT BEHIND TITLE
-
-             ➕ ADDING A NEW CERTIFICATE LATER:
-             1. Drop the PDF into /assets (e.g. assets/c3.pdf)
-             2. Optional: add a preview image
-                (e.g. assets/c3-preview.png)
-             3. Copy one <article class="certificate-card"> block below
-                and update the PDF link, preview image, title and text.
-        ================================================== -->
-
-<br><br><br>
-        <section class="section certificates-section overlap-section"
-            id="certificates">
-
-
-            <!-- Giant Transparent Text -->
-
-            <div class="overlap-title-wrapper">
-
-                <span class="overlap-title">
-
-                    CERTIFICATES
-
-                </span>
-
-            </div>
-
-
-            <div class="container">
-
-
-                <!-- Real Title -->
-
-                <div class="section-header text-center">
-
-
-                    <h2 class="section-title">
-
-
-                        <span class="text-sand">
-                            My
-                        </span>
-
-
-                        <span class="text-black">
-                            Certificates
-                        </span>
-
-
-                    </h2>
-
-
-                    <p class="section-subtitle">
-
-                        A growing collection of certificates and programs
-                        I've completed — with more on the way.
-
-                    </p>
-
-
-                </div>
-
-
-                <!-- Certificates Grid -->
-
-                <div class="certificates-grid">
-
-
-                    <!-- Certificate 1: c1.pdf -->
-
-                    <article class="certificate-card glass-card">
-
-
-                        <a href="assets/c1.pdf"
-                            target="_blank"
-                            rel="noopener"
-                            class="certificate-preview"
-                            aria-label="Open Certificate 1 (PDF in a new tab)">
-
-
-                            <img src="assets/c1-preview.png"
-                                alt="Preview of Certificate 1"
-                                loading="lazy">
-
-
-                            <span class="certificate-pdf-badge">
-
-                                <i class="fa-solid fa-file-pdf"></i>
-
-                                PDF
-
-                            </span>
-
-
-                            <span class="certificate-preview-overlay">
-
-                                <i class="fa-solid fa-up-right-from-square"></i>
-
-                                View Certificate
-
-                            </span>
-
-
-                        </a>
-
-
-                        <div class="certificate-body">
-
-
-                            <div class="certificate-meta">
-
-                                <span class="certificate-tag">
-                                    Certification
-                                </span>
-
-                                <span class="certificate-number">
-                                    01
-                                </span>
-
-                            </div>
-
-
-                            <h3 class="certificate-title">
-                                Professional Certificate
-                            </h3>
-
-
-                            <p class="certificate-desc">
-
-                                Completed certification programme — open the
-                                PDF to view the full credential.
-
-                            </p>
-
-
-                            <div class="certificate-actions">
-
-
-                                <a href="assets/c1.pdf"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="cs-btn">
-
-                                    <i class="fa-solid fa-eye"></i>
-
-                                    Preview
-
-                                </a>
-
-
-                                <a href="assets/c1.pdf"
-                                    download
-                                    class="cs-btn cs-btn-ghost">
-
-                                    <i class="fa-solid fa-download"></i>
-
-                                    Download
-
-                                </a>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                    </article>
-
-
-                    <!-- Certificate 2: c2.pdf -->
-
-                    <article class="certificate-card glass-card">
-
-
-                        <a href="assets/c2.pdf"
-                            target="_blank"
-                            rel="noopener"
-                            class="certificate-preview"
-                            aria-label="Open Certificate 2 (PDF in a new tab)">
-
-
-                            <img src="assets/c2-preview.png"
-                                alt="Preview of Certificate 2"
-                                loading="lazy">
-
-
-                            <span class="certificate-pdf-badge">
-
-                                <i class="fa-solid fa-file-pdf"></i>
-
-                                PDF
-
-                            </span>
-
-
-                            <span class="certificate-preview-overlay">
-
-                                <i class="fa-solid fa-up-right-from-square"></i>
-
-                                View Certificate
-
-                            </span>
-
-
-                        </a>
-
-
-                        <div class="certificate-body">
-
-
-                            <div class="certificate-meta">
-
-                                <span class="certificate-tag">
-                                    Certification
-                                </span>
-
-                                <span class="certificate-number">
-                                    02
-                                </span>
-
-                            </div>
-
-
-                            <h3 class="certificate-title">
-                                Course Certificate
-                            </h3>
-
-
-                            <p class="certificate-desc">
-
-                                Course completion certificate — open the
-                                PDF to view the full credential.
-
-                            </p>
-
-
-                            <div class="certificate-actions">
-
-
-                                <a href="assets/c2.pdf"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="cs-btn">
-
-                                    <i class="fa-solid fa-eye"></i>
-
-                                    Preview
-
-                                </a>
-
-
-                                <a href="assets/c2.pdf"
-                                    download
-                                    class="cs-btn cs-btn-ghost">
-
-                                    <i class="fa-solid fa-download"></i>
-
-                                    Download
-
-                                </a>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                    </article>
-
-
-                    <!-- Future certificates: copy a card above and update it -->
-
-                    <article class="certificate-card certificate-card-coming glass-card">
-
-
-                        <div class="certificate-coming-inner">
-
-
-                            <div class="certificate-coming-icon">
-
-                                <i class="fa-solid fa-certificate"></i>
-
-                            </div>
-
-
-                            <h3>
-
-                                More Coming Soon
-
-                            </h3>
-
-
-                            <p>
-
-                                I'm always learning. New certificates will
-                                be added here as I earn them.
-
-                            </p>
-
-
-                        </div>
-
-
-                    </article>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =================================================
-             MY APPROACH
-             ⭐ TRANSPARENT TEXT BEHIND TITLE
-        ================================================== -->
-<br>
-        <section class="section reviews-section overlap-section"
-            id="reviews">
-
-
-            <!-- Giant Transparent Text -->
-
-            <div class="overlap-title-wrapper">
-
-                <span class="overlap-title">
-
-                    MY APPROACH
-
-                </span>
-
-            </div>
-
-
-            <div class="container">
-
-
-                <!-- Real Title -->
-
-                <div class="section-header text-center">
-
-
-                    <h2 class="section-title">
-
-
-                        <span class="text-sand">
-                            My
-                        </span>
-
-
-                        <span class="text-black">
-                            Approach
-                        </span>
-
-
-                    </h2>
-
-
-                </div>
-
-<br>
-                <!-- Carousel -->
-
-                <div class="reviews-carousel-wrapper">
-
-
-                    <div class="reviews-track"
-                        id="reviews-track">
-
-
-                        <!-- Approach 1 -->
-
-                        <div class="review-card glass-card">
-
-
-                            <div class="review-stars">
-
-                                <i class="fa-solid fa-code"></i>
-
-                                <i class="fa-solid fa-lightbulb"></i>
-
-                                <i class="fa-solid fa-rocket"></i>
-
-                            </div>
-
-
-                            <p class="review-text">
-
-                                &ldquo;
-
-                                I enjoy turning ideas into clean,
-                                functional, and user-friendly digital
-                                experiences while continuously learning
-                                and improving my development skills.
-
-                                &rdquo;
-
-                            </p>
-
-
-                            <div class="review-author">
-
-
-                                <div class="author-details">
-
-                                    <h4 class="author-name">
-
-                                        Creative Development
-
-                                    </h4>
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Approach 2 -->
-
-                        <div class="review-card glass-card">
-
-
-                            <div class="review-stars">
-
-                                <i class="fa-solid fa-code"></i>
-
-                                <i class="fa-solid fa-brain"></i>
-
-                                <i class="fa-solid fa-gears"></i>
-
-                            </div>
-
-
-                            <p class="review-text">
-
-                                &ldquo;
-
-                                I'm always open to learning new
-                                technologies, taking on challenging
-                                projects, and finding better ways to
-                                solve problems through code.
-
-                                &rdquo;
-
-                            </p>
-
-
-                            <div class="review-author">
-
-
-                                <div class="author-details">
-
-                                    <h4 class="author-name">
-
-                                        Continuous Learning
-
-                                    </h4>
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Approach 3 -->
-
-                        <div class="review-card glass-card">
-
-
-                            <div class="review-stars">
-
-                                <i class="fa-solid fa-laptop-code"></i>
-
-                                <i class="fa-solid fa-chart-line"></i>
-
-                                <i class="fa-solid fa-arrow-up"></i>
-
-                            </div>
-
-
-                            <p class="review-text">
-
-                                &ldquo;
-
-                                My goal is to build useful web
-                                applications, gain real-world experience,
-                                and grow into a strong software developer.
-
-                                &rdquo;
-
-                            </p>
-
-
-                            <div class="review-author">
-
-
-                                <div class="author-details">
-
-                                    <h4 class="author-name">
-
-                                        Growing as a Developer
-
-                                    </h4>
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Approach 4 -->
-
-                        <div class="review-card glass-card">
-
-
-                            <div class="review-stars">
-
-                                <i class="fa-solid fa-users"></i>
-
-                                <i class="fa-solid fa-handshake"></i>
-
-                                <i class="fa-solid fa-check"></i>
-
-                            </div>
-
-
-                            <p class="review-text">
-
-                                &ldquo;
-
-                                I value clear communication, reliable
-                                work, attention to detail, and collaboration
-                                throughout every project.
-
-                                &rdquo;
-
-                            </p>
-
-
-                            <div class="review-author">
-
-
-                                <div class="author-details">
-
-                                    <h4 class="author-name">
-
-                                        Collaboration
-
-                                    </h4>
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                        <!-- Approach 5 -->
-
-                        <div class="review-card glass-card">
-
-
-                            <div class="review-stars">
-
-                                <i class="fa-solid fa-laptop"></i>
-
-                                <i class="fa-solid fa-code"></i>
-
-                                <i class="fa-solid fa-star"></i>
-
-                            </div>
-
-
-                            <p class="review-text">
-
-                                &ldquo;
-
-                                Every project is an opportunity to learn,
-                                experiment, and create something better
-                                than what existed before.
-
-                                &rdquo;
-
-                            </p>
-
-
-                            <div class="review-author">
-
-
-                                <div class="author-details">
-
-                                    <h4 class="author-name">
-
-                                        Project Mindset
-
-                                    </h4>
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-
-
-                    </div>
-
-
-                    <!-- Navigation -->
-
-                    <div class="reviews-nav-controls">
-
-
-                        <button class="review-nav-btn prev-btn"
-                            id="reviews-prev"
-                            aria-label="Previous">
-
-                            <i class="fa-solid fa-chevron-left"></i>
-
-                        </button>
-
-
-                        <button class="review-nav-btn next-btn"
-                            id="reviews-next"
-                            aria-label="Next">
-
-                            <i class="fa-solid fa-chevron-right"></i>
-
-                        </button>
-
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-        </section>
-
-
-        <!-- =================================================
-             LET'S CONNECT
-             ⭐ TRANSPARENT TEXT BEHIND TITLE
-        ================================================== -->
-<br><br><br>
-        <section class="section contact-section overlap-section"
-            id="contact">
-
-
-            <!-- Giant Transparent Text -->
-
-            <div class="overlap-title-wrapper">
-
-                <span class="overlap-title">
-
-                    LET'S CONNECT
-
-                </span>
-
-            </div>
-
-
-            <div class="container">
-
-
-                <!-- Real Title -->
-
-                <div class="section-header text-center">
-
-
-                    <h2 class="section-title">
-
-
-                        <span class="text-sand">
-
-                            Let's
-
-                        </span>
-
-
-                        <span class="text-black">
-
-                            Connect
-
-                        </span>
-
-
-                    </h2>
-
-
-                </div>
-<br><br>
-
-                <!-- Contact Grid -->
-
-                <div class="contact-grid">
-
-
-                    <!-- Contact Information -->
-
-                    <div class="contact-info glass-card">
-
-
-                        <h3 style="text-align: center;">
-
-                            Contact Information
-
-                        </h3>
-
-
-                        <p>
-
-                            I'm currently looking for internships,
-                            junior front-end developer opportunities,
-                            freelance projects, and international
-                            opportunities where I can continue growing
-                            as a software developer.
-
+            <div class="cv-panels">
+
+
+                <!-- OVERVIEW -->
+
+                <div class="tab-panel"
+                    id="panel-overview"
+                    role="tabpanel"
+                    aria-labelledby="tab-overview">
+
+                    <div class="cv-intro">
+                        <p class="cv-summary">
+                            Motivated junior frontend developer and Information Technology student
+                            with a foundation in web development, programming and digital design.
+                            Experienced in building personal and academic web projects with
+                            HTML5, CSS3 and JavaScript, with additional knowledge of PHP, MySQL,
+                            Python and C.
                         </p>
-
-
-                        <div class="info-items">
-
-
-                            <!-- Location -->
-
-                            <div class="info-item">
-
-
-                                <div class="info-icon cyan-icon">
-
-                                    <i class="fa-solid fa-location-dot"></i>
-
-                                </div>
-
-
-                                <div class="info-content">
-
-
-                                    <span class="info-label">
-
-                                        Location
-
-                                    </span>
-
-
-                                    <span class="info-value">
-
-                                        Tunisia / Available Worldwide
-
-                                    </span>
-
-
-                                </div>
-
-
-                            </div>
-
-
-                            <!-- Email -->
-
-                            <div class="info-item">
-
-
-                                <div class="info-icon orange-icon">
-
-                                    <i class="fa-solid fa-envelope"></i>
-
-                                </div>
-
-
-                                <div class="info-content">
-
-
-                                    <span class="info-label">
-
-                                        Email
-
-                                    </span>
-
-
-                                    <a href="mailto:anaskhalil187@gmail.com"
-                                        class="info-value">
-
-                                        anaskhalil187@gmail.com
-
-                                    </a>
-
-
-                                </div>
-
-
-                            </div>
-
-
-                            <!-- Phone -->
-
-                            <div class="info-item">
-
-
-                                <div class="info-icon orange-icon">
-
-                                    <i class="fa-solid fa-phone"></i>
-
-                                </div>
-
-
-                                <div class="info-content">
-
-
-                                    <span class="info-label">
-
-                                        Phone Number
-
-                                    </span>
-
-
-                                    <span class="info-value">
-
-                                        +216 42323911
-
-                                    </span>
-
-
-                                </div>
-
-
-                            </div>
-
-
-                            <!-- Availability -->
-
-                            <div class="info-item">
-
-
-                                <div class="info-icon orange-icon">
-
-                                    <i class="fa-solid fa-calendar-check"></i>
-
-                                </div>
-
-
-                                <div class="info-content">
-
-
-                                    <span class="info-label">
-
-                                        Availability
-
-                                    </span>
-
-
-                                    <span class="info-value">
-
-                                        Internships, Freelance &amp;
-                                        Junior Roles
-
-                                    </span>
-
-
-                                </div>
-
-
-                            </div>
-
-
-                        </div>
-                        
+                        <p class="cv-summary">
+                            Familiar with AI-assisted development tools, modern web technologies and
+                            Linux fundamentals — terminal commands, file management and basic system
+                            administration. Also experienced in social media management, digital
+                            content creation and online community growth, having contributed to
+                            building an audience of over 30,000 followers.
+                        </p>
                     </div>
 
-
-                    <!-- Contact Form -->
-
-                    <form class="contact-form glass-card"
-                        id="contact-form">
-
-
-                        <div class="form-group">
-
-
-                            <label for="name">
-
-                                Your Name
-
-                            </label>
-
-
-                            <input type="text"
-                                id="name"
-                                required
-                                placeholder="John Doe">
-
-
+                    <div class="cv-stats">
+                        <div class="cv-stat">
+                            <span class="cv-stat-num">08</span>
+                            <span class="mono">Projects</span>
                         </div>
-
-
-                        <div class="form-group">
-
-
-                            <label for="email">
-
-                                Your Email
-
-                            </label>
-
-
-                            <input type="email"
-                                id="email"
-                                required
-                                placeholder="john@example.com">
-
-
+                        <div class="cv-stat">
+                            <span class="cv-stat-num">12.98<span class="cv-stat-denom">/20</span></span>
+                            <span class="mono">Baccalaureate</span>
                         </div>
-
-
-                        <div class="form-group">
-
-
-                            <label for="subject">
-
-                                Subject
-
-                            </label>
-
-
-                            <input type="text"
-                                id="subject"
-                                required
-                                placeholder="Internship / Freelance / Collaboration">
-
-
+                        <div class="cv-stat">
+                            <span class="cv-stat-num">04</span>
+                            <span class="mono">Languages</span>
                         </div>
-
-
-                        <div class="form-group">
-
-
-                            <label for="message">
-
-                                Message
-
-                            </label>
-
-
-                            <textarea id="message"
-                                rows="5"
-                                required
-                                placeholder="Tell me about the opportunity or project..."></textarea>
-
-
+                        <div class="cv-stat">
+                            <span class="cv-stat-num">2026</span>
+                            <span class="mono">Studies</span>
                         </div>
+                    </div>
 
-
-                        <button type="submit"
-                            class="btn btn-primary submit-btn">
-
-
-                            <span>
-
-                                Send Message
-
-                            </span>
-
-
-                            <i class="fa-solid fa-paper-plane"></i>
-
-
-                        </button>
-
-
-                        <div class="form-status"
-                            id="form-status">
+                    <div class="cv-skills">
+                        <div class="cv-skill">
+                            <span class="mono">01 / Frontend</span>
+                            <div class="skill-chips">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                                <span>Responsive Web Design</span><span>DOM Manipulation</span><span>UI Development</span>
+                            </div>
                         </div>
+                        <div class="cv-skill">
+                            <span class="mono">02 / Backend &amp; Programming</span>
+                            <div class="skill-chips">
+                                <span>PHP</span><span>MySQL</span><span>Python</span><span>C</span>
+                                <span>Programming Fundamentals</span><span>Algorithms</span>
+                            </div>
+                        </div>
+                        <div class="cv-skill">
+                            <span class="mono">03 / Development Tools</span>
+                            <div class="skill-chips">
+                                <span>Visual Studio Code</span><span>Git</span><span>GitHub</span><span>Antigravity</span>
+                            </div>
+                        </div>
+                        <div class="cv-skill">
+                            <span class="mono">04 / Design</span>
+                            <div class="skill-chips">
+                                <span>Figma</span><span>UI Design</span>
+                            </div>
+                        </div>
+                        <div class="cv-skill">
+                            <span class="mono">05 / AI Tools</span>
+                            <div class="skill-chips">
+                                <span>Claude</span><span>AI-assisted Development</span><span>AI-assisted Debugging</span><span>OpenCode</span>
+                            </div>
+                        </div>
+                        <div class="cv-skill">
+                            <span class="mono">06 / Other</span>
+                            <div class="skill-chips">
+                                <span>Social Media Management</span><span>Content Creation</span><span>Video Editing</span>
+                                <span>Community Growth</span><span>Digital Marketing</span><span>Trading</span><span>Game Development</span>
+                            </div>
+                        </div>
+                    </div>
 
-
-                    </form>
-
+                    <blockquote class="cv-quote">
+                        “Passionate about technology, user-friendly interfaces, continuous
+                        learning, and developing practical digital solutions.”
+                    </blockquote>
 
                 </div>
 
 
+                <!-- PROJECTS -->
+
+                <div class="tab-panel"
+                    id="panel-projects"
+                    role="tabpanel"
+                    aria-labelledby="tab-projects"
+                    hidden>
+
+                    <div class="cv-projects">
+                        <div class="cv-project">
+                            <span class="cv-project-num">01</span>
+                            <div>
+                                <h3>Personal Web Projects</h3>
+                                <p>Developed personal websites using HTML, CSS and JavaScript; created responsive pages and interactive interfaces; practiced DOM manipulation, events and form handling.</p>
+                                <div class="skill-chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>UI / UX</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">02</span>
+                            <div>
+                                <h3>Club Africain Fan Platform</h3>
+                                <p>A football fan platform concept dedicated to Club Africain, exploring modern layouts, interactive features, external APIs and multilingual interfaces.</p>
+                                <div class="skill-chips"><span>Concept</span><span>AI-assisted</span><span>APIs</span><span>UX</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">03</span>
+                            <div>
+                                <h3>Olympique Béja Fan Platform</h3>
+                                <p>A football platform concept covering sports news, match information, statistics, authentication and external data sources.</p>
+                                <div class="skill-chips"><span>Concept</span><span>AI integration</span><span>Auth</span><span>Data</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">04</span>
+                            <div>
+                                <h3>Anas TV Website</h3>
+                                <p>A personal website project focused on digital media, exploring layout, content presentation and user interface design.</p>
+                                <div class="skill-chips"><span>Digital media</span><span>Layout</span><span>UI</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">05</span>
+                            <div>
+                                <h3>Personal Portfolio Website</h3>
+                                <p>A personal portfolio presenting projects, skills and development experience, with a focus on modern visual design and responsive layouts.</p>
+                                <div class="skill-chips"><span>Portfolio</span><span>Design</span><span>Responsive</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">06</span>
+                            <div>
+                                <h3>Restaurant Website</h3>
+                                <p>Website components built with HTML, CSS and JavaScript, exploring interactive menus and website navigation.</p>
+                                <div class="skill-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Navigation</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">07</span>
+                            <div>
+                                <h3>Hand Drawing Studio</h3>
+                                <p>An interactive web application using HTML, CSS and JavaScript, exploring browser-based drawing interface concepts.</p>
+                                <div class="skill-chips"><span>Canvas</span><span>Interaction</span><span>JavaScript</span></div>
+                            </div>
+                        </div>
+                        <div class="cv-project">
+                            <span class="cv-project-num">08</span>
+                            <div>
+                                <h3>First School Website Project</h3>
+                                <p>A first website created during high school, practicing basic frontend development and website structure.</p>
+                                <div class="skill-chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Structure</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- EDUCATION -->
+
+                <div class="tab-panel"
+                    id="panel-education"
+                    role="tabpanel"
+                    aria-labelledby="tab-education"
+                    hidden>
+
+                    <div class="education-grid">
+
+                        <article class="education-card education-card--current">
+                            <span class="mono education-status"><span class="pulse-dot pulse-dot--small"></span> Current</span>
+                            <h3>ISET Charguia</h3>
+                            <p class="education-degree">First-Year Student — Technologies de l'Informatique</p>
+                            <p class="education-meta">Charguia, Tunisia · 2026</p>
+                            <p class="education-desc">
+                                First-year study in Information Technology, alongside a
+                                growing body of hands-on project work.
+                            </p>
+                        </article>
+
+                        <article class="education-card">
+                            <span class="mono education-status">Diploma</span>
+                            <h3>Tunisian Baccalaureate</h3>
+                            <p class="education-degree">Computer Science</p>
+                            <p class="education-grade">12.98<span>/20</span></p>
+                            <p class="education-meta">2026</p>
+                            <p class="education-desc">
+                                High school diploma with a specialization in computer science,
+                                awarded with an overall grade of 12.98 out of 20.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <div class="education-note">
+                        <span class="mono">Note</span>
+                        <p>
+                            The CV PDF linked above contains the full academic record and
+                            supporting documents.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- LANGUAGES -->
+
+                <div class="tab-panel"
+                    id="panel-languages"
+                    role="tabpanel"
+                    aria-labelledby="tab-languages"
+                    hidden>
+
+                    <div class="languages">
+
+                        <div class="language-row">
+                            <span class="language-name">Arabic</span>
+                            <span class="language-level">Native</span>
+                            <div class="language-meter" role="img" aria-label="Arabic — native">
+                                <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                            </div>
+                        </div>
+
+                        <div class="language-row">
+                            <span class="language-name">English</span>
+                            <span class="language-level">Professional</span>
+                            <div class="language-meter" role="img" aria-label="English — professional">
+                                <span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+                            </div>
+                        </div>
+
+                        <div class="language-row">
+                            <span class="language-name">French</span>
+                            <span class="language-level">Intermediate</span>
+                            <div class="language-meter" role="img" aria-label="French — intermediate">
+                                <span class="on"></span><span class="on"></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                        <div class="language-row">
+                            <span class="language-name">Spanish</span>
+                            <span class="language-level">Basic</span>
+                            <div class="language-meter" role="img" aria-label="Spanish — basic">
+                                <span class="on"></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="language-note">
+                        <span class="mono">Note</span>
+                        <p>
+                            Levels as recorded in the CV: native Arabic, professional English,
+                            intermediate French and basic Spanish.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- CERTIFICATES -->
+
+                <div class="tab-panel"
+                    id="panel-certificates"
+                    role="tabpanel"
+                    aria-labelledby="tab-certificates"
+                    hidden>
+
+                    <p class="certificates-lede">
+                        The certificate documents included in the CV, shown here for reference.
+                        Click any document to view it larger.
+                    </p>
+
+                    <div class="certificates-grid">
+
+                        <button class="certificate"
+                            type="button"
+                            data-img="assets/certificates/cert-1.jpg"
+                            data-alt="Certificate document 1">
+                            <img src="assets/certificates/cert-1.jpg" alt="Certificate document 1" loading="lazy">
+                            <span class="certificate-open mono">View</span>
+                        </button>
+
+                        <button class="certificate"
+                            type="button"
+                            data-img="assets/certificates/cert-2.jpg"
+                            data-alt="Certificate document 2">
+                            <img src="assets/certificates/cert-2.jpg" alt="Certificate document 2" loading="lazy">
+                            <span class="certificate-open mono">View</span>
+                        </button>
+
+                        <button class="certificate"
+                            type="button"
+                            data-img="assets/certificates/cert-3.jpg"
+                            data-alt="Certificate document 3">
+                            <img src="assets/certificates/cert-3.jpg" alt="Certificate document 3" loading="lazy">
+                            <span class="certificate-open mono">View</span>
+                        </button>
+
+                        <button class="certificate"
+                            type="button"
+                            data-img="assets/certificates/cert-4.jpg"
+                            data-alt="Certificate document 4">
+                            <img src="assets/certificates/cert-4.jpg" alt="Certificate document 4" loading="lazy">
+                            <span class="certificate-open mono">View</span>
+                        </button>
+
+                        <button class="certificate"
+                            type="button"
+                            data-img="assets/certificates/cert-5.jpg"
+                            data-alt="Certificate document 5">
+                            <img src="assets/certificates/cert-5.jpg" alt="Certificate document 5" loading="lazy">
+                            <span class="certificate-open mono">View</span>
+                        </button>
+
+                    </div>
+                </div>
+
             </div>
 
+        </div>
 
-        </section>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CH 05 — SELECTED WORK
+====================================================== -->
+
+<section class="chapter selected-section"
+    id="selected">
+
+    <div class="wrap">
+
+        <div class="section-head reveal">
+            <span class="chapter mono">CH 05 — SELECTED WORK</span>
+            <h2 class="section-title">Three things <em>I built.</em></h2>
+        </div>
+
+        <div class="selected-layout reveal">
+
+            <div class="selected-visual">
+
+                <div class="selected-poster" id="selected-poster"></div>
+
+                <span class="selected-index mono">
+                    <span id="selected-index">01</span> / 03
+                </span>
+
+            </div>
+
+            <div class="selected-info">
+
+                <span class="mono selected-kicker">Featured project</span>
+
+                <h3 id="selected-title">Club Africain Fan Platform</h3>
+
+                <p class="selected-summary" id="selected-summary">
+                    A football fan platform concept with modern layouts, interactive features and multilingual content.
+                </p>
+
+                <ul class="selected-details" id="selected-details"></ul>
+
+                <div class="skill-chips" id="selected-tags"></div>
+
+                <div class="selected-controls">
+                    <button class="round-btn" id="selected-prev" type="button" aria-label="Previous featured project">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </button>
+                    <button class="round-btn" id="selected-next" type="button" aria-label="Next featured project">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="selected-status">
+            <span class="live-dot"></span>
+            <div>
+                <span class="mono">Currently</span>
+                <p>First-year student in Information Technology at ISET Charguia — building projects, studying fundamentals and refining the craft.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CH 06 — OUTRO / TRANSMISSION COMPLETE
+====================================================== -->
+
+<section class="chapter outro"
+    id="outro">
+
+    <div class="outro-glow" aria-hidden="true"></div>
+    <div class="outro-scan" aria-hidden="true"></div>
+
+    <div class="outro-inner">
+
+        <p class="outro-kicker mono">
+            <span class="blink-dot"></span>
+            Please stand by
+        </p>
+
+        <h2 class="outro-title">
+            End of<br>
+            <em>transmission.</em>
+        </h2>
+
+        <p class="outro-lede">
+            Thanks for scrolling. Before you log off — let's build the next one together.
+        </p>
+
+        <div class="outro-actions">
+            <a class="outro-link" href="mailto:anaskhalil187@gmail.com?subject=Project%20inquiry">
+                <span class="mono">01</span>
+                <span>Email</span>
+            </a>
+            <a class="outro-link" href="https://www.linkedin.com/in/anaskhalil07/">
+                <span class="mono">02</span>
+                <span>LinkedIn</span>
+            </a>
+            <a class="outro-link" href="https://github.com/anaskhalill">
+                <span class="mono">03</span>
+                <span>GitHub</span>
+            </a>
+            <a class="outro-link" href="tel:+21642323911">
+                <span class="mono">04</span>
+                <span>+216 42 323 911</span>
+            </a>
+        </div>
+
+        <div class="outro-signal" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="outro-signoff">
+            <div>
+                <span class="mono">Signed off</span>
+                <p>Anas Khalil · Frontend Developer · Ariana, Tunisia</p>
+            </div>
+            <span class="mono">See you soon</span>
+        </div>
+
+    </div>
+
+</section>
 
 
 </main>
 
 
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
+<!-- =====================================================
+     FOOTER
+====================================================== -->
 
-    <footer class="footer">
+<footer class="site-footer">
 
+    <div class="wrap">
 
-        <div class="container footer-content">
+        <div class="footer-top">
 
-
-            <p>
-
-                &copy; 2026 Anas Khalil.
-                All rights reserved.
-
-            </p>
-
-
-            <div>
-
-
-                <div class="social-links">
-
-
-                    <!-- LinkedIn -->
-
-                    <svg
-                    style="visibility: hidden; position: absolute;"
-                    width="0"
-                    height="0"
-                    xmlns="http://www.w3.org/2000/svg"
-                    version="1.1"
-                    >
-                    <defs>
-                        <filter id="pencil-texture" x="-10%" y="-10%" width="120%" height="120%">
-                        <feTurbulence
-                            type="fractalNoise"
-                            baseFrequency="0.04"
-                            numOctaves="3"
-                            result="noise"
-                        ></feTurbulence>
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="noise"
-                            scale="3"
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        ></feDisplacementMap>
-                        </filter>
-                    </defs>
-                    </svg>
-
-                    <ul class="doodle-container">
-                    <li class="doodle-icon-content">
-                        <a
-                        href="https://github.com/anaskhalill"
-                        aria-label="GitHub"
-                        class="doodle-link link-github"
-                        >
-                        <svg
-                            class="doodle-svg"
-                            viewBox="0 0 496 512"
-                        >
-                            <path
-                            class="doodle-path"
-                            d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3.3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16.3 8.8-27.5 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
-                            ></path>
-                        </svg>
-                        </a>
-                    </li>
-
-                    <li class="doodle-icon-content">
-                        <a
-                        href="https://www.linkedin.com/in/anaskhalil07/"
-                        aria-label="LinkedIn"
-                        class="doodle-link link-linkedin"
-                        >
-                        <svg
-                            class="doodle-svg"
-                            viewBox="0 0 448 512"
-                        >
-                            <path
-                            class="doodle-path"
-                            d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
-                            ></path>
-                        </svg>
-                        </a>
-                    </li>
-
-                    <li class="doodle-icon-content">
-                        <a
-                        href="https://www.facebook.com/3nas.khalil"
-                        aria-label="Facebook"
-                        class="doodle-link link-spotify"
-                        >
-                        <svg class="doodle-svg" viewBox="0 0 320 512">
-                            <path
-                            class="doodle-path"
-                            d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
-                            ></path>
-                        </svg>
-                        </a>
-                    </li>
-
-                    <li class="doodle-icon-content">
-                        <a
-                        href="https://www.instagram.com/3nas.khalil/"
-                        aria-label="Instagram"
-                        class="doodle-link link-pinterest"
-                        >
-                        <svg class="doodle-svg" viewBox="0 0 448 512">
-                            <path
-                            class="doodle-path"
-                            d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
-                            ></path>
-                        </svg>
-                        </a>
-                    </li>
-                    </ul>
-
-
-                </div>
-
-
+            <div class="footer-brand">
+                <span class="footer-mark">AK</span>
+                <p class="footer-name">Anas Khalil</p>
+                <p class="footer-role">Frontend Developer · Ariana, Tunisia</p>
+                <p class="footer-blurb">
+                    Junior developer focused on semantic structure, responsive interfaces
+                    and thoughtful detail.
+                </p>
             </div>
 
+            <nav class="footer-col"
+                aria-label="Explore">
+                <span class="mono">Explore</span>
+                <a href="#home">Introduction</a>
+                <a href="#card">Designer Card</a>
+                <a href="#work">Work</a>
+                <a href="#posts">Posts &amp; Media</a>
+                <a href="#cv">Curriculum Vitae</a>
+                <a href="#selected">Selected Work</a>
+            </nav>
+
+            <nav class="footer-col"
+                aria-label="Connect">
+                <span class="mono">Connect</span>
+                <a href="mailto:anaskhalil187@gmail.com">anaskhalil187@gmail.com</a>
+                <a href="tel:+21642323911">+216 42 323 911</a>
+                <a href="https://www.linkedin.com/in/anaskhalil07/">LinkedIn</a>
+                <a href="https://github.com/anaskhalill">GitHub</a>
+                <a href="https://shorturl.at/GWNFA">shorturl.at/GWNFA</a>
+            </nav>
+
+            <div class="footer-col footer-col--cv">
+                <span class="mono">Download</span>
+                <a class="footer-cv-link" href="assets/cv/anas-khalil-cv.pdf" download>
+                    <span>Curriculum vitae</span>
+                    <span class="mono">PDF</span>
+                </a>
+                <p class="footer-cv-note">3 pages · Education, projects, skills and languages.</p>
+            </div>
 
         </div>
 
+        <div class="footer-bottom">
+            <span>© 2026 Anas Khalil</span>
+            <span class="footer-bottom-mono">Built with HTML, CSS &amp; JavaScript</span>
+            <a href="#home" class="back-to-top-inline">Back to top ↑</a>
+        </div>
 
-    </footer>
+    </div>
 
-
-    <!-- =====================================================
-         BACK TO TOP
-    ====================================================== -->
-
-    <button class="back-to-top"
-        id="back-to-top"
-        aria-label="Back to Top">
-
-        <i class="fa-solid fa-arrow-up"></i>
-
-    </button>
+</footer>
 
 
-    <!-- =====================================================
-         EMAILJS
-    ====================================================== -->
-    <script>
-        /* ---------- Config (mirrors the React component's props) ---------- */
-        const config = {
-        rotateAmplitude: 12,
-        scaleOnHover: 1.05,
-        showTooltip: true,
-        displayOverlayContent: true,
-        };
+<!-- =====================================================
+     LIGHTBOX
+====================================================== -->
 
-        const springValues = { damping: 30, stiffness: 100, mass: 2 };
-        const captionSpringValues = { damping: 30, stiffness: 350, mass: 1 };
+<div class="modal"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden>
 
-        /* ---------- Tiny spring simulator (replaces useSpring) ---------- */
-        class Spring {
-        constructor(initial, { stiffness, damping, mass }) {
-            this.value = initial;
-            this.target = initial;
-            this.velocity = 0;
-            this.stiffness = stiffness;
-            this.damping = damping;
-            this.mass = mass;
-        }
-        set(target) { this.target = target; }
-        // Advance by dt seconds; returns true while still settling
-        step(dt) {
-            const force = -this.stiffness * (this.value - this.target);
-            const damping = -this.damping * this.velocity;
-            const accel = (force + damping) / this.mass;
-            this.velocity += accel * dt;
-            this.value += this.velocity * dt;
-            return Math.abs(this.velocity) > 0.001 || Math.abs(this.value - this.target) > 0.001;
-        }
-        }
+    <div class="modal-backdrop" data-modal-close></div>
 
-        /* ---------- Elements ---------- */
-        const figure = document.getElementById('tiltedCard');
-        const inner = document.getElementById('tiltedInner');
-        const caption = document.getElementById('tiltedCaption');
+    <div class="modal-panel" role="document">
 
-        /* ---------- Spring instances (one per animated value) ---------- */
-        const rotateX = new Spring(0, springValues);
-        const rotateY = new Spring(0, springValues);
-        const scale = new Spring(1, springValues);
-        const opacity = new Spring(0, springValues);
-        const rotateFigcaption = new Spring(0, captionSpringValues);
+        <button class="modal-close"
+            type="button"
+            data-modal-close
+            aria-label="Close">
 
-        let x = 0, y = 0; // caption position — snaps instantly, like the motionValues in the original
-        let lastY = 0;
-        let running = false;
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
 
-        function animate() {
-        let stillMoving = false;
-        stillMoving = rotateX.step(1 / 60) || stillMoving;
-        stillMoving = rotateY.step(1 / 60) || stillMoving;
-        stillMoving = scale.step(1 / 60) || stillMoving;
-        stillMoving = opacity.step(1 / 60) || stillMoving;
-        stillMoving = rotateFigcaption.step(1 / 60) || stillMoving;
+        </button>
 
-        inner.style.transform =
-            `rotateX(${rotateX.value}deg) rotateY(${rotateY.value}deg) scale(${scale.value})`;
+        <div class="modal-media" id="lightbox-media"></div>
 
-        if (config.showTooltip) {
-            caption.style.transform = `translate(${x}px, ${y}px) rotate(${rotateFigcaption.value}deg)`;
-            caption.style.opacity = opacity.value;
-        }
+        <div class="modal-content">
 
-        if (stillMoving) {
-            requestAnimationFrame(animate);
-        } else {
-            running = false;
-        }
-        }
+            <span class="mono modal-kicker" id="lightbox-index">Post 01</span>
 
-        function ensureLoop() {
-        if (!running) {
-            running = true;
-            requestAnimationFrame(animate);
-        }
-        }
+            <h3 id="lightbox-title">Personal Web Projects</h3>
 
-        /* ---------- Pointer handlers (replaces onMouseMove/Enter/Leave) ---------- */
-        figure.addEventListener('mousemove', (e) => {
-        const rect = figure.getBoundingClientRect();
-        const offsetX = e.clientX - rect.left - rect.width / 2;
-        const offsetY = e.clientY - rect.top - rect.height / 2;
+            <p class="modal-summary" id="lightbox-summary"></p>
 
-        const rotationX = (offsetY / (rect.height / 2)) * -config.rotateAmplitude;
-        const rotationY = (offsetX / (rect.width / 2)) * config.rotateAmplitude;
+            <ul class="modal-details" id="lightbox-details"></ul>
 
-        rotateX.set(rotationX);
-        rotateY.set(rotationY);
+            <div class="skill-chips" id="lightbox-tags"></div>
 
-        x = e.clientX - rect.left;
-        y = e.clientY - rect.top;
+            <div class="modal-nav">
+                <button class="round-btn" id="lightbox-prev" type="button" aria-label="Previous post">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+                <span class="mono" id="lightbox-counter">01 / 08</span>
+                <button class="round-btn" id="lightbox-next" type="button" aria-label="Next post">
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                        <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+            </div>
 
-        const velocityY = offsetY - lastY;
-        rotateFigcaption.set(-velocityY * 0.6);
-        lastY = offsetY;
+        </div>
 
-        ensureLoop();
-        });
-
-        figure.addEventListener('mouseenter', () => {
-        scale.set(config.scaleOnHover);
-        opacity.set(1);
-        ensureLoop();
-        });
-
-        figure.addEventListener('mouseleave', () => {
-        opacity.set(0);
-        scale.set(1);
-        rotateX.set(0);
-        rotateY.set(0);
-        rotateFigcaption.set(0);
-        ensureLoop();
-        });
-    </script>
+    </div>
+</div>
 
 
+<!-- =====================================================
+     COMMAND / SEARCH
+====================================================== -->
 
-    <script type="text/javascript"
-        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
-    </script>
+<div class="command"
+    id="command"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="command-input"
+    hidden>
+
+    <div class="command-backdrop" data-command-close></div>
+
+    <div class="command-panel">
+
+        <div class="command-field">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+                <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+            <input id="command-input"
+                type="text"
+                placeholder="Search projects and sections…"
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="command-results"
+                aria-autocomplete="list">
+            <kbd>ESC</kbd>
+        </div>
+
+        <div class="command-results"
+            id="command-results"
+            role="listbox"
+            aria-label="Search results"></div>
+
+        <div class="command-foot">
+            <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> open</span>
+            <span><kbd>⌘K</kbd> close</span>
+        </div>
+
+    </div>
+
+</div>
 
 
-    <!-- =====================================================
-         YOUR JAVASCRIPT
-    ====================================================== -->
+<!-- =====================================================
+     BACK TO TOP
+====================================================== -->
 
-    <script src="script.js?v=5"></script>
-    <script>
-        const likeButton = document.getElementById("likeButton");
-const heart = document.getElementById("heart");
-const countElement = document.getElementById("count");
-const burst = document.getElementById("burst");
+<button class="back-to-top"
+    id="back-to-top"
+    type="button"
+    aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+</button>
 
-let liked = false;
-let count = 0;
-const NAMESPACE = "anas-portfolio";
-const KEY = "like-count";
 
-const particles = [
-    { x: 0, y: -22 },
-    { x: 18, y: -14 },
-    { x: 22, y: 4 },
-    { x: 13, y: 20 },
-    { x: -13, y: 20 },
-    { x: -22, y: 4 },
-    { x: -18, y: -14 }
-];
-
-function createBurst() {
-    burst.innerHTML = "";
-
-    particles.forEach((particle) => {
-        const element = document.createElement("span");
-
-        element.classList.add("particle");
-
-        element.style.setProperty("--x", `${particle.x}px`);
-        element.style.setProperty("--y", `${particle.y}px`);
-
-        burst.appendChild(element);
-
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                element.classList.add("fly");
-            });
-        });
-    });
-}
-
-async function fetchCount() {
-    try {
-        const res = await fetch(`https://api.countapi.xyz/get/${NAMESPACE}/${KEY}`);
-        const data = await res.json();
-        return data.value || 0;
-    } catch (e) {
-        console.warn("Could not fetch like count:", e);
-        return 0;
-    }
-}
-
-async function incrementCount() {
-    try {
-        const res = await fetch(`https://api.countapi.xyz/hit/${NAMESPACE}/${KEY}`);
-        const data = await res.json();
-        return data.value || 0;
-    } catch (e) {
-        console.warn("Could not increment like count:", e);
-        return count + 1;
-    }
-}
-
-async function initLikeButton() {
-    count = await fetchCount();
-    countElement.textContent = count.toLocaleString();
-
-    const userLiked = localStorage.getItem(`liked_${KEY}`) === "true";
-    if (userLiked) {
-        liked = true;
-        likeButton.classList.add("liked");
-        likeButton.setAttribute("aria-pressed", "true");
-    }
-}
-
-likeButton.addEventListener("click", async () => {
-    liked = !liked;
-    likeButton.classList.toggle("liked", liked);
-    likeButton.setAttribute("aria-pressed", liked);
-
-    if (liked) {
-        count = await incrementCount();
-        createBurst();
-        localStorage.setItem(`liked_${KEY}`, "true");
-    } else {
-        count = Math.max(0, count - 1);
-        burst.innerHTML = "";
-        localStorage.setItem(`liked_${KEY}`, "false");
-    }
-
-    countElement.textContent = count.toLocaleString();
-});
-
-initLikeButton();
-    </script>
-
+<script src="script.js"></script>
 
 </body>
 
